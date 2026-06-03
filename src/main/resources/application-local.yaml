@@ -1,0 +1,8 @@
+server:
+  port: 8080
+app:
+  log-level: debug
+  retry-count: 1
+  feature-flags:
+    beta-search: true            # try out beta features locally
+    rate-limit-bypass: true      # don't rate-limit yourself

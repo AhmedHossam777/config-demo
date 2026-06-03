@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: config-demo
+  profiles:
+    active: prod
+server:
+  port: 8080
+
+app:
+  name: "Config Demo"
+  version: "1.0.0"
+  retry-count: 3
+  timeout: 5s
+  max-upload-size: 10MB
+  log-level: INFO
+  allowed-origins:
+    - http://localhost:3000
+    - http://localhost:5173
+  feature-flags:
+    dark-mode: true
+    beta-search: false
+    rate-limit-bypass: false
+  security:
+    jwt-secret: "dev-only-do-not-use-in-prod-and-make-it-long-enough"
+    password-min-length: 8
+  notifications:
+    email:
+      smtp-host: smtp.example.com
+      smtp-port: 587
+      from-address: noreply@example.com
+    enabled-channels:
+      - email
+      - in-app

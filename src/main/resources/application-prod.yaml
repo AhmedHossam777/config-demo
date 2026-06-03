@@ -1,0 +1,23 @@
+server:
+  port: ${PORT:8080}
+
+app:
+  log-level: WARN
+  retry-count: 5
+  feature-flags:
+    dark-mode: true
+    beta-search: false           # never beta in prod
+    rate-limit-bypass: false
+  security:
+    jwt-secret: ${JWT_SECRET}    # required, no default — fails if missing
+    password-min-length: 12      # stricter in prod
+  notifications:
+    email:
+      smtp-host: ${SMTP_HOST}
+      smtp-port: ${SMTP_PORT:587}
+      from-address: ${SMTP_FROM:noreply@example.com}
+    enabled-channels:
+      - email
+      - sms
+      - push
+      - in-app

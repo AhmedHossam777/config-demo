@@ -1,0 +1,12 @@
+server:
+  port: 8080
+
+app:
+  log-level: INFO
+  retry-count: 3
+  security:
+    jwt-secret: ${JWT_SECRET:staging-fallback-secret-32-chars-min}
+  notifications:
+    email:
+      smtp-host: smtp-staging.example.com
+      from-address: noreply-staging@example.com
